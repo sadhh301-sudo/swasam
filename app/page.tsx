@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SwasamCalculator } from "./components/SwasamCalculator";
 import {
   IconArrowRight,
@@ -13,6 +12,7 @@ import {
   SwasamCrest,
 } from "./components/SwasamIcons";
 import { SwasamInquiryForm } from "./components/SwasamInquiryForm";
+import { SwasamMobileCarousel } from "./components/SwasamMobileCarousel";
 import { SwasamNavbar } from "./components/SwasamNavbar";
 import {
   SwasamFaqAccordion,
@@ -412,7 +412,11 @@ export default function SwasamHomePage() {
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <div className="mt-12">
+<SwasamMobileCarousel
+ label="Platform features"
+ desktopClassName="md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+>
               {featureCards.map((card) => {
                 const styles = featureAccentClasses[card.accent];
                 return (
@@ -443,7 +447,8 @@ export default function SwasamHomePage() {
                   </article>
                 );
               })}
-            </div>
+            </SwasamMobileCarousel>
+</div>
           </div>
         </section>
 
@@ -467,7 +472,11 @@ export default function SwasamHomePage() {
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <div className="mt-12">
+<SwasamMobileCarousel
+ label="Structured reports"
+ desktopClassName="md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+>
               {structuredReports.map((report) => (
                 <article
                   key={report.title}
@@ -514,7 +523,8 @@ export default function SwasamHomePage() {
                   <IconArrowRight className="h-4 w-4" />
                 </a>
               </article>
-            </div>
+            </SwasamMobileCarousel>
+</div>
           </div>
         </section>
 
@@ -551,7 +561,11 @@ export default function SwasamHomePage() {
                 </p>
               </div>
 
-              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="mt-10">
+<SwasamMobileCarousel
+ label="Security and audit safeguards"
+ desktopClassName="md:grid-cols-2"
+>
                 {safetyPillars.map((pillar) => (
                   <div
                     key={pillar.code}
@@ -568,7 +582,8 @@ export default function SwasamHomePage() {
                     </p>
                   </div>
                 ))}
-              </div>
+              </SwasamMobileCarousel>
+</div>
             </div>
           </div>
         </section>
@@ -702,11 +717,6 @@ export default function SwasamHomePage() {
                   <a href="#faq" className="transition hover:text-cyan-400">
                     Operations FAQ
                   </a>
-                </li>
-                <li>
-                  <Link href="/admin" className="text-cyan-400 transition hover:text-cyan-300">
-                    Admin Console
-                  </Link>
                 </li>
               </ul>
             </div>

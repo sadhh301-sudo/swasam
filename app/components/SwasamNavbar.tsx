@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   IconBank,
@@ -42,15 +41,15 @@ export function SwasamNavbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 sm:px-6 lg:gap-5 lg:px-8">
         {/* Brand Logo */}
-        <a href="#overview" className="flex shrink-0 items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-[22%] bg-white p-1 shadow-md ring-1 ring-slate-200/20 sm:h-12 sm:w-12">
+        <a href="#overview" className="flex min-w-0 shrink items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[22%] bg-white p-1 shadow-md ring-1 ring-slate-200/20 sm:h-12 sm:w-12">
             <SwasamCrest className="h-full w-full" />
           </div>
-          <div className="leading-tight">
+          <div className="min-w-0 leading-tight">
             <span className="block text-sm font-extrabold tracking-tight text-white sm:text-[17px]">
               SWASAM
             </span>
-            <span className="block text-[7.5px] font-bold uppercase tracking-[0.08em] text-orange-400 sm:text-[8.5px]">
+            <span className="block truncate text-[7.5px] font-bold uppercase tracking-[0.08em] text-orange-400 sm:text-[8.5px]">
               Sanga &amp; Bank Ledger System
             </span>
           </div>
@@ -78,12 +77,6 @@ export function SwasamNavbar() {
 
         {/* Right Controls */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
-          <Link
-            href="/admin"
-            className="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-400"
-          >
-            Admin
-          </Link>
           <a
             href="#enroll"
             className="group rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/20"
@@ -95,13 +88,7 @@ export function SwasamNavbar() {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="ml-auto flex items-center gap-2 lg:hidden">
-          <Link
-            href="/admin"
-            className="rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-xs font-bold text-cyan-300"
-          >
-            Admin
-          </Link>
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:hidden">
           <a
             href="#enroll"
             className="rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 px-3 py-1.5 text-xs font-bold text-white"
@@ -149,13 +136,6 @@ export function SwasamNavbar() {
             >
               FAQ
             </a>
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-bold text-cyan-300 transition hover:bg-white/5 hover:text-cyan-400"
-            >
-              Admin Console
-            </Link>
             <a
               href="#enroll"
               onClick={() => setMobileOpen(false)}
