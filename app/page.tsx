@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SwasamCalculator } from "./components/SwasamCalculator";
 import {
   IconArrowRight,
@@ -701,6 +702,11 @@ export default function SwasamHomePage() {
                   <a href="#faq" className="transition hover:text-cyan-400">
                     Operations FAQ
                   </a>
+                </li>
+                <li>
+                  <Link href="/admin" className="text-cyan-400 transition hover:text-cyan-300">
+                    Admin Console
+                  </Link>
                 </li>
               </ul>
             </div>

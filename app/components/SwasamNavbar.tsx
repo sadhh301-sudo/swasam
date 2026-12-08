@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   IconBank,
@@ -77,12 +78,12 @@ export function SwasamNavbar() {
 
         {/* Right Controls */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
-          <a
-            href="#faq"
+          <Link
+            href="/admin"
             className="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-400"
           >
-            FAQ
-          </a>
+            Admin
+          </Link>
           <a
             href="#enroll"
             className="group rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/20"
@@ -95,6 +96,12 @@ export function SwasamNavbar() {
 
         {/* Mobile Menu Button */}
         <div className="ml-auto flex items-center gap-2 lg:hidden">
+          <Link
+            href="/admin"
+            className="rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-xs font-bold text-cyan-300"
+          >
+            Admin
+          </Link>
           <a
             href="#enroll"
             className="rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 px-3 py-1.5 text-xs font-bold text-white"
@@ -142,6 +149,13 @@ export function SwasamNavbar() {
             >
               FAQ
             </a>
+            <Link
+              href="/admin"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-3.5 py-2.5 text-sm font-bold text-cyan-300 transition hover:bg-white/5 hover:text-cyan-400"
+            >
+              Admin Console
+            </Link>
             <a
               href="#enroll"
               onClick={() => setMobileOpen(false)}

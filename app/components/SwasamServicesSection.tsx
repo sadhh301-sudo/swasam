@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { faqs, operationalFlowSteps, reviews, showcaseTabs } from "../data";
+import { useEffect, useRef, useState } from "react";
+import {
+  appCarouselScreens,
+  faqs,
+  operationalFlowSteps,
+  reviews,
+  showcaseTabs,
+} from "../data";
 import {
   IconArrowRight,
   IconCheck,
@@ -291,27 +297,196 @@ export function SwasamServicesSection() {
             </div>
           </div>
         </div>
+
+        {/* Mobile-Responsive Horizontal App Screens Carousel */}
+        <SwasamScreensCarousel />
       </div>
     </section>
   );
 }
 
+const screenAccentStyles = {
+  cyan: "border-cyan-500/35 from-cyan-950/70 via-[#0b1120] to-slate-950",
+  emerald: "border-emerald-500/35 from-emerald-950/70 via-[#0b1120] to-slate-950",
+  indigo: "border-indigo-500/35 from-indigo-950/70 via-[#0b1120] to-slate-950",
+  purple: "border-purple-500/35 from-purple-950/70 via-[#0b1120] to-slate-950",
+  amber: "border-amber-500/35 from-amber-950/70 via-[#0b1120] to-slate-950",
+};
+
+export function SwasamScreensCarousel() {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => {
+        const next = (prev + 1) % appCarouselScreens.length;
+        const track = trackRef.current;
+        if (track) {
+          const child = track.children[next] as HTMLElement | undefined;
+          if (child) {
+            track.scrollTo({ left: child.offsetLeft - 16, behavior: "smooth" });
+          }
+        }
+        return next;
+      });
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  function scrollToSlide(index: number) {
+    const wrapped =
+      (index + appCarouselScreens.length) % appCarouselScreens.length;
+    setActiveSlide(wrapped);
+    const track = trackRef.current;
+    if (track) {
+      const child = track.children[wrapped] as HTMLElement | undefined;
+      if (child) {
+        track.scrollTo({ left: child.offsetLeft - 16, behavior: "smooth" });
+      }
+    }
+  }
+
+  return (
+    <div className="mx-auto mt-14 max-w-6xl">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-cyan-400">
+            Mobile Screen Strip
+          </p>
+          <h3 className="text-lg font-extrabold text-white sm:text-xl">
+            Swipe Through SWASAM’s Mobile Workflows
+          </h3>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToSlide(activeSlide - 1)}
+            aria-label="Previous screen"
+            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-cyan-500/40 hover:text-white"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 font-mono text-[11px] font-bold text-cyan-400 transition hover:border-cyan-500/40"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSlide(activeSlide + 1)}
+            aria-label="Next screen"
+            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-cyan-500/40 hover:text-white"
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      {/* Touch-Swipe Snap Track */}
+      <div
+        ref={trackRef}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {appCarouselScreens.map((screen, idx) => (
+          <div
+            key={screen.id}
+            onClick={() => scrollToSlide(idx)}
+            className={`w-[82%] shrink-0 snap-center cursor-pointer rounded-3xl border bg-gradient-to-b p-5 transition sm:w-[46%] lg:w-[31%] ${
+              screenAccentStyles[screen.accent]
+            } ${
+              activeSlide === idx
+                ? "ring-1 ring-cyan-400/50"
+                : "opacity-90 hover:opacity-100"
+            }`}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <span className="font-mono text-[10px] font-bold tracking-wider text-cyan-300">
+                {screen.tag}
+              </span>
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[9px] font-bold text-emerald-400">
+                {screen.badge}
+              </span>
+            </div>
+
+            <h4 className="mt-3 text-base font-extrabold text-white">
+              {screen.title}
+            </h4>
+
+            <div className="mt-3 rounded-2xl border border-white/10 bg-slate-950/75 p-3.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                {screen.metricLabel}
+              </p>
+              <p className="mt-1 font-mono text-xl font-black text-white">
+                {screen.metricValue}
+              </p>
+            </div>
+
+            <div className="mt-3 space-y-2">
+              {screen.items.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/60 px-3 py-2 text-xs"
+                >
+                  <span className="text-slate-400">{item.label}</span>
+                  <span className="font-mono font-bold text-slate-100">
+                    {item.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Mobile Screen Dot Indicators */}
+      <div className="mt-3 flex items-center justify-center gap-2">
+        {appCarouselScreens.map((screen, idx) => (
+          <button
+            key={screen.id}
+            type="button"
+            aria-label={`View ${screen.title}`}
+            onClick={() => scrollToSlide(idx)}
+            className={`h-2 rounded-full transition-all ${
+              idx === activeSlide ? "w-6 bg-cyan-400" : "w-2 bg-slate-700"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function SwasamReviewsCarousel() {
-  const [startIndex, setStartIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   function prev() {
-    setStartIndex((i) => (i === 0 ? reviews.length - 1 : i - 1));
+    setActiveIndex((i) => (i === 0 ? reviews.length - 1 : i - 1));
   }
 
   function next() {
-    setStartIndex((i) => (i === reviews.length - 1 ? 0 : i + 1));
+    setActiveIndex((i) => (i === reviews.length - 1 ? 0 : i + 1));
   }
 
-  const ordered = [
-    reviews[startIndex % reviews.length],
-    reviews[(startIndex + 1) % reviews.length],
-    reviews[(startIndex + 2) % reviews.length],
-  ];
+  function handleTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = touchStartX.current - endX;
+    if (delta > 40) next();
+    if (delta < -40) prev();
+    touchStartX.current = null;
+  }
 
   return (
     <section
@@ -358,39 +533,87 @@ export function SwasamReviewsCarousel() {
           </div>
         </div>
 
-        {/* 3-Card Carousel */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {ordered.map((review) => (
-            <blockquote
-              key={review.name}
-              className="glass-panel-dark flex flex-col justify-between rounded-3xl p-6 transition hover:border-cyan-500/40"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-0.5 text-amber-400">
-                    <IconStar className="h-3.5 w-3.5" />
-                    <IconStar className="h-3.5 w-3.5" />
-                    <IconStar className="h-3.5 w-3.5" />
-                    <IconStar className="h-3.5 w-3.5" />
-                    <IconStar className="h-3.5 w-3.5" />
+        {/* Mobile-Responsive Touch Carousel (1 card mobile / 2 md / 3 lg) */}
+        <div
+          className="mt-10 overflow-hidden"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className="grid grid-cols-1 gap-6 md:hidden">
+            {(() => {
+              const review = reviews[activeIndex % reviews.length];
+              return (
+                <blockquote
+                  key={review.name}
+                  className="glass-panel-dark flex flex-col justify-between rounded-3xl border-cyan-500/25 p-6 transition"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-0.5 text-amber-400">
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                      </div>
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-400">
+                        {review.badge}
+                      </span>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                      “{review.quote}”
+                    </p>
                   </div>
-                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-400">
-                    {review.badge}
-                  </span>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                  “{review.quote}”
-                </p>
-              </div>
-              <footer className="mt-5 border-t border-slate-800/80 pt-4">
-                <p className="text-sm font-bold text-white">{review.name}</p>
-                <p className="text-xs text-slate-400">{review.role}</p>
-                <p className="mt-0.5 font-mono text-[11px] text-cyan-400">
-                  {review.location}
-                </p>
-              </footer>
-            </blockquote>
-          ))}
+                  <footer className="mt-5 border-t border-slate-800/80 pt-4">
+                    <p className="text-sm font-bold text-white">{review.name}</p>
+                    <p className="text-xs text-slate-400">{review.role}</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-cyan-400">
+                      {review.location}
+                    </p>
+                  </footer>
+                </blockquote>
+              );
+            })()}
+          </div>
+
+          <div className="hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((offset) => {
+              const review = reviews[(activeIndex + offset) % reviews.length];
+              return (
+                <blockquote
+                  key={`${review.name}-${offset}`}
+                  className={`glass-panel-dark flex flex-col justify-between rounded-3xl p-6 transition hover:border-cyan-500/40 ${
+                    offset === 2 ? "md:hidden lg:flex" : ""
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-0.5 text-amber-400">
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                      </div>
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-400">
+                        {review.badge}
+                      </span>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                      “{review.quote}”
+                    </p>
+                  </div>
+                  <footer className="mt-5 border-t border-slate-800/80 pt-4">
+                    <p className="text-sm font-bold text-white">{review.name}</p>
+                    <p className="text-xs text-slate-400">{review.role}</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-cyan-400">
+                      {review.location}
+                    </p>
+                  </footer>
+                </blockquote>
+              );
+            })}
+          </div>
         </div>
 
         {/* Carousel Controls */}
@@ -409,9 +632,9 @@ export function SwasamReviewsCarousel() {
                 key={r.name}
                 type="button"
                 aria-label={`Show review ${i + 1}`}
-                onClick={() => setStartIndex(i)}
+                onClick={() => setActiveIndex(i)}
                 className={`h-2 rounded-full transition-all ${
-                  i === startIndex ? "w-6 bg-cyan-400" : "w-2 bg-slate-700"
+                  i === activeIndex ? "w-6 bg-cyan-400" : "w-2 bg-slate-700"
                 }`}
               />
             ))}

@@ -28,7 +28,31 @@ export function SwasamInquiryForm() {
         : mode === "bank-linkage"
           ? "SWS-BNK"
           : "SWS-FED";
-    setSubmittedRef(`${prefix}-${tail}`);
+    const refToken = `${prefix}-${tail}`;
+    setSubmittedRef(refToken);
+
+    try {
+      const storageKey = "swasam_onboarding_requests";
+      const existingRaw = window.localStorage.getItem(storageKey);
+      const existing = existingRaw ? JSON.parse(existingRaw) : [];
+      const newEntry = {
+        ref: refToken,
+        mode:
+          modes.find((m) => m.id === mode)?.label ?? "Sanga Circle",
+        name,
+        phone,
+        sangaName: sangaName || "New Circle Inquiry",
+        district,
+        createdAt: "Just now",
+        status: "New",
+      };
+      window.localStorage.setItem(
+        storageKey,
+        JSON.stringify([newEntry, ...existing])
+      );
+    } catch {
+      // Ignore storage failures in restricted browsing modes
+    }
   }
 
   return (

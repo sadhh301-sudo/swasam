@@ -424,3 +424,277 @@ export const faqs: FaqItem[] = [
       "Yes. The interface is responsive across phones, tablets, and desktops with high-contrast dark readability, clear tabular numbers, and instant statement exports.",
   },
 ];
+
+export interface CarouselScreenItem {
+  id: string;
+  tag: string;
+  title: string;
+  metricLabel: string;
+  metricValue: string;
+  badge: string;
+  accent: "cyan" | "emerald" | "indigo" | "purple" | "amber";
+  items: { label: string; value: string }[];
+}
+
+export const appCarouselScreens: CarouselScreenItem[] = [
+  {
+    id: "group-pulse",
+    tag: "01 · DASHBOARD",
+    title: "Sanga & Bank Pulse",
+    metricLabel: "Pooled Group Corpus",
+    metricValue: "₹4,84,500",
+    badge: "LIVE SYNC",
+    accent: "cyan",
+    items: [
+      { label: "Bank Reserve A/C", value: "₹3,12,000" },
+      { label: "Active Loans", value: "₹1,72,500" },
+      { label: "Cash Variance", value: "₹0.00" },
+    ],
+  },
+  {
+    id: "thrift-batch",
+    tag: "02 · THRIFT",
+    title: "Meeting Collection",
+    metricLabel: "Batch #34 Collected",
+    metricValue: "+₹27,000",
+    badge: "18/18 PAID",
+    accent: "emerald",
+    items: [
+      { label: "UPI & QR Inflow", value: "₹16,500" },
+      { label: "Cash-to-Bank", value: "₹10,500" },
+      { label: "SMS Receipts", value: "18 Sent" },
+    ],
+  },
+  {
+    id: "loan-emi",
+    tag: "03 · CREDIT",
+    title: "Member Loan & EMI",
+    metricLabel: "Sanctioned Limit",
+    metricValue: "₹1,00,000",
+    badge: "9.5% P.A.",
+    accent: "indigo",
+    items: [
+      { label: "Monthly EMI", value: "₹5,980" },
+      { label: "3-Bearer Sign-Off", value: "Verified" },
+      { label: "On-Time Rate", value: "99.2%" },
+    ],
+  },
+  {
+    id: "bank-audit",
+    tag: "04 · AUDIT",
+    title: "NABARD Grading Card",
+    metricLabel: "4x Bank Eligibility",
+    metricValue: "₹19,38,000",
+    badge: "GRADE A+",
+    accent: "purple",
+    items: [
+      { label: "Meeting Discipline", value: "100%" },
+      { label: "Bank Book Match", value: "Matched" },
+      { label: "Audit Export", value: "PDF Ready" },
+    ],
+  },
+  {
+    id: "agm-dividend",
+    tag: "05 · AGM SPLIT",
+    title: "Annual Profit Share",
+    metricLabel: "Net Surplus Split",
+    metricValue: "+₹3,702",
+    badge: "PER MEMBER",
+    accent: "amber",
+    items: [
+      { label: "Gross Interest", value: "₹78,400" },
+      { label: "Reserve Kept (15%)", value: "₹11,760" },
+      { label: "Payout Status", value: "Ready" },
+    ],
+  },
+];
+
+export interface AdminSangaCircle {
+  id: string;
+  name: string;
+  district: string;
+  members: number;
+  monthlyPool: number;
+  bankBalance: number;
+  creditLine: number;
+  grade: "A+" | "A" | "B+";
+  status: "Active" | "Audit Review";
+}
+
+export interface AdminLoanRequest {
+  id: string;
+  memberName: string;
+  circleId: string;
+  circleName: string;
+  purpose: string;
+  amount: number;
+  tenureMonths: number;
+  rateLabel: string;
+  status: "Pending" | "Approved" | "On Hold";
+}
+
+export interface AdminLedgerEntry {
+  id: string;
+  date: string;
+  circleId: string;
+  particulars: string;
+  channel: "Co-op Bank NEFT" | "UPI Sanga QR" | "Cash-to-Bank";
+  amount: number;
+  type: "CR" | "DR";
+}
+
+export interface AdminOnboardingRequest {
+  ref: string;
+  mode: string;
+  name: string;
+  phone: string;
+  sangaName: string;
+  district: string;
+  createdAt: string;
+  status: "New" | "Scheduled";
+}
+
+export const adminCirclesSeed: AdminSangaCircle[] = [
+  {
+    id: "SW-408",
+    name: "Thamarai Mahila Sanga",
+    district: "Erode",
+    members: 18,
+    monthlyPool: 27000,
+    bankBalance: 484500,
+    creditLine: 1800000,
+    grade: "A+",
+    status: "Active",
+  },
+  {
+    id: "SW-512",
+    name: "Cauvery Agro Producers Sanga",
+    district: "Thanjavur",
+    members: 20,
+    monthlyPool: 40000,
+    bankBalance: 692000,
+    creditLine: 2400000,
+    grade: "A+",
+    status: "Active",
+  },
+  {
+    id: "SW-604",
+    name: "Annapoorna SHG Circle",
+    district: "Coimbatore",
+    members: 15,
+    monthlyPool: 22500,
+    bankBalance: 318400,
+    creditLine: 1200000,
+    grade: "A",
+    status: "Active",
+  },
+  {
+    id: "SW-719",
+    name: "Vaigai Weavers Thrift Sanga",
+    district: "Madurai",
+    members: 16,
+    monthlyPool: 19200,
+    bankBalance: 245000,
+    creditLine: 950000,
+    grade: "B+",
+    status: "Audit Review",
+  },
+];
+
+export const adminLoanQueueSeed: AdminLoanRequest[] = [
+  {
+    id: "LN-904",
+    memberName: "M. Kavitha",
+    circleId: "SW-408",
+    circleName: "Thamarai Mahila Sanga",
+    purpose: "Tailoring & Embroidery Unit",
+    amount: 65000,
+    tenureMonths: 18,
+    rateLabel: "8.75% p.a.",
+    status: "Pending",
+  },
+  {
+    id: "LN-905",
+    memberName: "P. Selvamani",
+    circleId: "SW-512",
+    circleName: "Cauvery Agro Producers Sanga",
+    purpose: "Paddy Drip Irrigation Pump",
+    amount: 120000,
+    tenureMonths: 24,
+    rateLabel: "8.25% p.a.",
+    status: "Pending",
+  },
+  {
+    id: "LN-906",
+    memberName: "R. Vasantha",
+    circleId: "SW-604",
+    circleName: "Annapoorna SHG Circle",
+    purpose: "Dairy Cow & Fodder Working Capital",
+    amount: 85000,
+    tenureMonths: 24,
+    rateLabel: "8.75% p.a.",
+    status: "Approved",
+  },
+];
+
+export const adminLedgerSeed: AdminLedgerEntry[] = [
+  {
+    id: "TX-4401",
+    date: "08 Dec",
+    circleId: "SW-408",
+    particulars: "Weekly Sanga Thrift · 18/18 Members",
+    channel: "UPI Sanga QR",
+    amount: 18000,
+    type: "CR",
+  },
+  {
+    id: "TX-4402",
+    date: "07 Dec",
+    circleId: "SW-512",
+    particulars: "Bank Linkage Tranche Settlement",
+    channel: "Co-op Bank NEFT",
+    amount: 150000,
+    type: "CR",
+  },
+  {
+    id: "TX-4403",
+    date: "06 Dec",
+    circleId: "SW-604",
+    particulars: "Livelihood Loan Disbursal · LN-906",
+    channel: "Co-op Bank NEFT",
+    amount: 85000,
+    type: "DR",
+  },
+  {
+    id: "TX-4404",
+    date: "05 Dec",
+    circleId: "SW-719",
+    particulars: "Monthly Thrift Deposit · Batch #19",
+    channel: "Cash-to-Bank",
+    amount: 19200,
+    type: "CR",
+  },
+];
+
+export const adminOnboardingSeed: AdminOnboardingRequest[] = [
+  {
+    ref: "SWS-CIR-7712",
+    mode: "Sanga Circle",
+    name: "Revathi Balan",
+    phone: "+91 98422 17712",
+    sangaName: "Mullai Women Collective",
+    district: "Salem",
+    createdAt: "Today, 10:15 AM",
+    status: "New",
+  },
+  {
+    ref: "SWS-BNK-3304",
+    mode: "Bank Linkage",
+    name: "Murugesan K.",
+    phone: "+91 94431 83304",
+    sangaName: "Amaravathi Farmers Sanga",
+    district: "Karur",
+    createdAt: "Yesterday",
+    status: "Scheduled",
+  },
+];
