@@ -1,0 +1,1984 @@
+﻿
+===== app\page.tsx =====
+
+import Link from "next/link";
+import { SwasamCalculator } from "./components/SwasamCalculator";
+import {
+  IconArrowRight,
+  IconBank,
+  IconCalendar,
+  IconChart,
+  IconCheck,
+  IconShield,
+  IconStar,
+  IconUsers,
+  IconWallet,
+  SwasamCrest,
+} from "./components/SwasamIcons";
+import { SwasamInquiryForm } from "./components/SwasamInquiryForm";
+import { SwasamNavbar } from "./components/SwasamNavbar";
+import {
+  SwasamFaqAccordion,
+  SwasamOperationalFlows,
+  SwasamReviewsCarousel,
+  SwasamServicesSection,
+} from "./components/SwasamServicesSection";
+import {
+  featureCards,
+  heroChecklist,
+  safetyPillars,
+  structuredReports,
+  type FeatureCardItem,
+} from "./data";
+
+function FeatureIcon({ iconKey }: { iconKey: FeatureCardItem["iconKey"] }) {
+  switch (iconKey) {
+    case "users":
+      return <IconUsers className="h-6 w-6 text-cyan-400" />;
+    case "wallet":
+      return <IconWallet className="h-6 w-6 text-emerald-400" />;
+    case "bank":
+      return <IconBank className="h-6 w-6 text-indigo-400" />;
+    case "chart":
+      return <IconChart className="h-6 w-6 text-purple-400" />;
+    case "calendar":
+      return <IconCalendar className="h-6 w-6 text-amber-400" />;
+    case "shield":
+      return <IconShield className="h-6 w-6 text-rose-400" />;
+  }
+}
+
+const featureAccentClasses: Record<
+  FeatureCardItem["accent"],
+  { border: string; ring: string; pill: string }
+> = {
+  cyan: {
+    border: "hover:border-cyan-500/40",
+    ring: "from-cyan-500/60 to-blue-500/60",
+    pill: "border-cyan-500/30 bg-cyan-950/60 text-cyan-300",
+  },
+  emerald: {
+    border: "hover:border-emerald-500/40",
+    ring: "from-emerald-500/60 to-teal-500/60",
+    pill: "border-emerald-500/30 bg-emerald-950/60 text-emerald-300",
+  },
+  indigo: {
+    border: "hover:border-indigo-500/40",
+    ring: "from-indigo-500/60 to-cyan-500/60",
+    pill: "border-indigo-500/30 bg-indigo-950/60 text-indigo-300",
+  },
+  purple: {
+    border: "hover:border-purple-500/40",
+    ring: "from-purple-500/60 to-indigo-500/60",
+    pill: "border-purple-500/30 bg-purple-950/60 text-purple-300",
+  },
+  amber: {
+    border: "hover:border-amber-500/40",
+    ring: "from-amber-500/60 to-orange-500/60",
+    pill: "border-amber-500/30 bg-amber-950/60 text-amber-300",
+  },
+  rose: {
+    border: "hover:border-rose-500/40",
+    ring: "from-rose-500/60 to-pink-500/60",
+    pill: "border-rose-500/30 bg-rose-950/60 text-rose-300",
+  },
+};
+
+const phoneLedgerRows = [
+  { label: "Thrift Batch #34", sub: "18/18 Members Â· Cash-to-Bank", amount: "+â‚¹18,000", positive: true },
+  { label: "Bank Linkage Line", sub: "Co-op Bank â€¢â€¢4821 Synced", amount: "â‚¹18,00,000", positive: true },
+  { label: "Livelihood Loan #12", sub: "EMI #09 Received", amount: "+â‚¹4,680", positive: true },
+  { label: "Reserve Dividend", sub: "Q3 Interest Credited", amount: "+â‚¹6,420", positive: true },
+];
+
+export default function SwasamHomePage() {
+  return (
+    <div id="top" className="min-h-screen bg-[#060814] text-slate-300">
+      <SwasamNavbar />
+
+      <main>
+        {/* 1. HERO SECTION (#overview) */}
+        <section
+          id="overview"
+          className="relative overflow-hidden bg-[#060814] pb-20 pt-24 sm:pt-24 lg:pb-24 lg:pt-28"
+        >
+          {/* Ambient Background Glow Orbs */}
+          <div
+            className="pointer-events-none absolute -left-32 top-16 h-[440px] w-[440px] rounded-full bg-gradient-to-tr from-cyan-600/25 via-indigo-600/25 to-purple-600/25 blur-[130px]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -right-24 bottom-0 h-[380px] w-[380px] rounded-full bg-emerald-500/10 blur-[120px]"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:items-start lg:gap-10">
+              {/* Left Column (7 cols): Left-Aligned Copy, Features, Disclaimer, CTAs, Trust Strip */}
+              <div className="flex flex-col items-start text-left lg:col-span-7">
+                {/* Verification & Rating Pill Badge */}
+                <div className="mb-5 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-slate-800 bg-slate-900/90 px-4 py-2 shadow-inner">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                  </span>
+                  <span className="text-xs font-bold tracking-wide text-slate-200">
+                    Verified Sanga &amp; Bank Platform
+                  </span>
+                  <span className="text-slate-600">|</span>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-400">
+                    <IconStar className="h-3.5 w-3.5" />
+                    4.9/5 Rating
+                  </span>
+                </div>
+
+                {/* Gradient Heading */}
+                <h1 className="text-3xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
+                  Manage Your Sanga &amp; Bank Ledgers with{" "}
+                  <span className="gradient-text-neon">SWASAM</span>
+                </h1>
+
+                {/* Multi-Paragraph Description + Key Features */}
+                <div className="mt-5 mb-7 max-w-2xl space-y-3.5">
+                  <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+                    SWASAM replaces manual paper notebooks and cash-book errors
+                    for womenâ€™s Self-Help Groups (SHGs), community Sangas, and
+                    cooperative credit circles with one transparent digital
+                    system.
+                  </p>
+                  <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+                    Record weekly or monthly thrift deposits, track internal
+                    member loans alongside cooperative bank credit lines, and
+                    reconcile every single rupee automatically.
+                  </p>
+
+                  <div className="pt-2">
+                    <p className="text-sm font-black uppercase tracking-wider text-cyan-400">
+                      Key Features
+                    </p>
+                    <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                      {heroChecklist.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-2.5 text-sm font-semibold text-slate-200"
+                        >
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+                            <IconCheck className="h-3.5 w-3.5" />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Amber Disclaimer Box */}
+                  <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-200/90">
+                    <span className="font-bold text-amber-400">
+                      Transparency Notice:
+                    </span>{" "}
+                    SWASAM is a digital Sanga ledger and cooperative bank-linkage
+                    management platform designed to maintain verified member
+                    records, meeting resolutions, and bank audit trails.
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="mb-9 flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:items-center">
+                  <a
+                    href="#enroll"
+                    className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 px-8 py-4 text-sm font-black text-white shadow-xl shadow-cyan-500/25 transition hover:opacity-95"
+                  >
+                    <span>Get SWASAM for Your Sanga</span>
+                    <IconArrowRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href="#calculators"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700/80 bg-slate-900/90 px-7 py-4 text-sm font-bold text-slate-200 transition hover:border-cyan-500/50 hover:text-white"
+                  >
+                    <span>Try Profit &amp; EMI Simulator</span>
+                  </a>
+                </div>
+
+                {/* Bottom 3-Item Trust Strip */}
+                <div className="grid w-full max-w-xl grid-cols-1 gap-3 border-t border-slate-800/80 pt-6 sm:grid-cols-3 sm:gap-4">
+                  <div className="flex items-center gap-2.5">
+                    <IconShield className="h-4 w-4 shrink-0 text-cyan-400" />
+                    <span className="text-xs font-bold text-slate-300">
+                      3-Bearer Audit Lock
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <IconBank className="h-4 w-4 shrink-0 text-indigo-400" />
+                    <span className="text-xs font-bold text-slate-300">
+                      NABARD / Bank Ready
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <IconWallet className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <span className="text-xs font-bold text-slate-300">
+                      Zero Manual Math
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column (5 cols): Large Smartphone Mockup + Floating Savings Cards */}
+              <div className="relative flex justify-center lg:sticky lg:top-24 lg:col-span-5 lg:justify-end lg:self-start">
+                <div className="relative w-fit">
+                  {/* Ambient Behind-Phone Glow */}
+                  <div
+                    className="animate-pulse-glow pointer-events-none absolute left-1/2 top-8 -z-10 h-[480px] w-[290px] -translate-x-1/2 rounded-full bg-gradient-to-b from-cyan-500/30 via-indigo-500/25 to-purple-600/30 blur-[85px] sm:h-[620px] sm:w-[390px]"
+                    aria-hidden="true"
+                  />
+
+                  {/* Floating Card 1: Monthly Savings (Top-Right) */}
+                  <div className="animate-float glass-panel-dark absolute -top-4 -right-2 z-20 flex items-center gap-3 rounded-2xl border border-emerald-500/35 px-3.5 py-2.5 shadow-2xl sm:-top-5 sm:-right-6 sm:px-4 sm:py-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+                      <IconWallet className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Monthly Savings
+                      </p>
+                      <p className="font-mono text-xs font-black text-white sm:text-sm">
+                        â‚¹18,000 / Month
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Floating Card 2: Annual Dividend Yield (Mid-Left outside bezel) */}
+                  <div className="animate-float-delayed glass-panel-dark absolute top-[44%] z-20 hidden items-center gap-2.5 rounded-2xl border border-indigo-500/35 px-3.5 py-2.5 shadow-2xl lg:right-[calc(100%-16px)] lg:flex">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-400">
+                      <IconChart className="h-4 w-4" />
+                    </div>
+                    <div className="whitespace-nowrap">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Member Dividend
+                      </p>
+                      <p className="font-mono text-xs font-black text-indigo-300 sm:text-sm">
+                        +â‚¹3,702 / Year
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Floating Card 3: Bank Audit Match (Bottom-Left) */}
+                  <div className="animate-float-delayed glass-panel-dark absolute -bottom-4 -left-2 z-20 flex items-center gap-3 rounded-2xl border border-cyan-500/35 px-3.5 py-2.5 shadow-2xl sm:-bottom-5 sm:-left-6 sm:px-4 sm:py-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-400">
+                      <IconBank className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Bank Account Audited
+                      </p>
+                      <p className="font-mono text-xs font-black text-cyan-300 sm:text-sm">
+                        100% Cash Flow Matched
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Large Smartphone Mockup Frame */}
+                  <div className="relative w-[285px] rounded-[44px] border border-slate-700/70 bg-gradient-to-b from-slate-700 via-slate-900 to-slate-950 p-3 shadow-2xl glow-cyan-lg sm:w-[330px] sm:rounded-[50px] sm:p-3.5 lg:w-[344px] xl:w-[356px]">
+                    {/* Side Hardware Buttons */}
+                    <div className="absolute -left-[3px] top-24 h-8 w-[3px] rounded-l bg-slate-600" aria-hidden="true" />
+                    <div className="absolute -left-[3px] top-36 h-12 w-[3px] rounded-l bg-slate-600" aria-hidden="true" />
+                    <div className="absolute -right-[3px] top-32 h-14 w-[3px] rounded-r bg-slate-600" aria-hidden="true" />
+
+                    <div className="group flex aspect-[9/19] flex-col justify-between overflow-hidden rounded-[34px] bg-[#040712] p-4 transition-transform duration-700 hover:scale-[1.01] sm:rounded-[38px] sm:p-5">
+                      <div>
+                        {/* Top Notch & Status Bar */}
+                        <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
+                          <span>9:41</span>
+                          <div className="flex h-5 w-24 items-center justify-end rounded-full bg-slate-950 px-2 ring-1 ring-slate-800">
+                            <span className="h-2 w-2 rounded-full bg-indigo-950 ring-1 ring-cyan-500/40" />
+                          </div>
+                          <span className="text-emerald-400">5G</span>
+                        </div>
+
+                        {/* App Header */}
+                        <div className="mt-4 flex items-center justify-between border-b border-slate-800/90 pb-3">
+                          <div className="flex items-center gap-2.5">
+                            <SwasamCrest className="h-8 w-8" />
+                            <div>
+                              <p className="text-xs font-extrabold tracking-tight text-white">
+                                SWASAM
+                              </p>
+                              <p className="font-mono text-[9px] text-cyan-400">
+                                Circle #SW-408
+                              </p>
+                            </div>
+                          </div>
+                          <span className="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[9px] font-bold text-emerald-400">
+                            BANK SYNCED
+                          </span>
+                        </div>
+
+                        {/* Hero Balance Card Inside Phone */}
+                        <div className="mt-4 rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-cyan-950/70 via-[#0b1120] to-indigo-950/70 p-4">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            Pooled Sanga &amp; Bank Corpus
+                          </p>
+                          <p className="mt-1 font-mono text-2xl font-black text-white sm:text-[1.65rem]">
+                            â‚¹4,84,500
+                          </p>
+                          <div className="mt-2.5 flex items-center justify-between text-[10px]">
+                            <span className="font-mono text-emerald-400">
+                              +â‚¹31,200 Interest YTD
+                            </span>
+                            <span className="font-mono text-slate-400">
+                              18/18 KYC
+                            </span>
+                          </div>
+                          {/* Progress Bar */}
+                          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-900">
+                            <div className="h-full w-[84%] rounded-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400" />
+                          </div>
+                        </div>
+
+                        {/* Quick Sub-Metrics */}
+                        <div className="mt-3 grid grid-cols-2 gap-2.5">
+                          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                            <p className="text-[9px] font-semibold uppercase text-slate-400">
+                              Active Loans
+                            </p>
+                            <p className="mt-0.5 font-mono text-xs font-bold text-white sm:text-sm">
+                              â‚¹1,72,500
+                            </p>
+                          </div>
+                          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                            <p className="text-[9px] font-semibold uppercase text-slate-400">
+                              Repayment
+                            </p>
+                            <p className="mt-0.5 font-mono text-xs font-bold text-emerald-400 sm:text-sm">
+                              99.2% On-Time
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Recent Ledger Entries Inside Phone */}
+                        <div className="mt-4">
+                          <div className="mb-2 flex items-center justify-between text-[9px] font-bold uppercase tracking-wider text-slate-500">
+                            <span>Verified Passbook</span>
+                            <span className="text-cyan-400">LIVE</span>
+                          </div>
+                          <div className="space-y-2">
+                            {phoneLedgerRows.map((row) => (
+                              <div
+                                key={row.label}
+                                className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-950/80 px-3 py-2"
+                              >
+                                <div className="min-w-0 pr-2">
+                                  <p className="truncate text-[11px] font-bold text-white">
+                                    {row.label}
+                                  </p>
+                                  <p className="truncate font-mono text-[9px] text-slate-500">
+                                    {row.sub}
+                                  </p>
+                                </div>
+                                <span className="shrink-0 font-mono text-[11px] font-bold text-emerald-400">
+                                  {row.amount}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Bottom Mobile Home Bar */}
+                      <div className="mt-3 flex items-center justify-center pt-1">
+                        <div className="h-1 w-28 rounded-full bg-slate-700/80" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. FEATURES SECTION (#features) */}
+        <section id="features" className="bg-[#060814] py-20 md:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-400">
+                Core Platform Modules
+              </span>
+              <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Designed for{" "}
+                <span className="gradient-text-neon">
+                  Full Transparency &amp; Accuracy
+                </span>
+              </h2>
+              <p className="mt-4 text-base text-slate-400 sm:text-lg">
+                Everything a Sanga President, Secretary, Treasurer, or
+                cooperative bank coordinator needs to keep every account
+                balanced.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {featureCards.map((card) => {
+                const styles = featureAccentClasses[card.accent];
+                return (
+                  <article
+                    key={card.step}
+                    className={`glass-panel-dark rounded-3xl p-8 transition duration-300 hover:-translate-y-1 ${styles.border}`}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div
+                        className={`rounded-2xl bg-gradient-to-br ${styles.ring} p-[1px]`}
+                      >
+                        <div className="flex h-14 w-14 items-center justify-center rounded-[15px] bg-[#0b1120]">
+                          <FeatureIcon iconKey={card.iconKey} />
+                        </div>
+                      </div>
+                      <span
+                        className={`rounded-full border px-3 py-1 font-mono text-[11px] font-bold ${styles.pill}`}
+                      >
+                        {card.step}
+                      </span>
+                    </div>
+                    <h3 className="mt-6 text-xl font-bold tracking-tight text-white">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                      {card.description}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. STRUCTURED REPORTS SECTION (#reports) */}
+        <section
+          id="reports"
+          className="border-y border-slate-800/80 bg-[#080d1a] py-20 md:py-24"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-950/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                Audit-Ready Financial Outputs
+              </span>
+              <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Structured Reports in{" "}
+                <span className="gradient-text-neon">SWASAM</span>
+              </h2>
+              <p className="mt-4 text-base text-slate-400 sm:text-lg">
+                Generate cooperative bank linkage scorecards, cash books, and
+                annual dividend splits in one tap.
+              </p>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {structuredReports.map((report) => (
+                <article
+                  key={report.title}
+                  className="glass-panel-dark flex flex-col justify-between rounded-3xl p-8 transition hover:border-cyan-500/40"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-400">
+                        {report.tag}
+                      </span>
+                      <span className="rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-400">
+                        {report.metric}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-xl font-bold tracking-tight text-white">
+                      {report.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                      {report.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+
+              {/* Highlighted Gradient CTA Card */}
+              <article className="flex flex-col justify-between rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-950/80 via-slate-900 to-indigo-950/80 p-8 shadow-xl">
+                <div>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                    READY FOR BANK AUDIT
+                  </span>
+                  <h3 className="mt-4 text-2xl font-black tracking-tight text-white">
+                    Need Custom Federation or Bank Reports?
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                    Connect your district Sanga federation or cooperative branch
+                    to export consolidated multi-circle audits.
+                  </p>
+                </div>
+                <a
+                  href="#enroll"
+                  className="mt-6 inline-flex items-center justify-center gap-2 rounded-2xl bg-cyan-500 px-5 py-3.5 text-sm font-black text-slate-950 transition hover:bg-cyan-400"
+                >
+                  <span>Request Sample Audit Pack</span>
+                  <IconArrowRight className="h-4 w-4" />
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. OPERATIONAL FLOWS (#operational-flows) */}
+        <SwasamOperationalFlows />
+
+        {/* 5. INTERACTIVE SIMULATOR (#calculators) */}
+        <SwasamCalculator />
+
+        {/* 6. SYSTEM SCREENS SHOWCASE (#showcase) */}
+        <SwasamServicesSection />
+
+        {/* 7. DATA SAFETY & BANK SECURITY (#data-safety) */}
+        <section id="data-safety" className="bg-[#060814] py-20 md:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl border border-emerald-500/20 bg-gradient-to-b from-slate-900 to-[#0c1427] p-7 shadow-2xl sm:p-12">
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                <div className="max-w-2xl">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-950/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                    <IconShield className="h-3.5 w-3.5" />
+                    <span>Zero-Tamper Governance</span>
+                  </span>
+                  <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">
+                    Bank-Grade Security &amp;{" "}
+                    <span className="gradient-text-emerald">
+                      Financial Audits
+                    </span>
+                  </h2>
+                </div>
+                <p className="max-w-md text-sm leading-relaxed text-slate-400">
+                  Built to safeguard community savings with multi-bearer
+                  approvals, transparent ledgers, and clean cooperative bank
+                  reconciliation.
+                </p>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+                {safetyPillars.map((pillar) => (
+                  <div
+                    key={pillar.code}
+                    className="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-6"
+                  >
+                    <span className="inline-block rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest text-emerald-400">
+                      {pillar.code}
+                    </span>
+                    <h3 className="mt-3.5 text-lg font-bold text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                      {pillar.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. REVIEWS CAROUSEL (#reviews) */}
+        <SwasamReviewsCarousel />
+
+        {/* 9. FAQ ACCORDION (#faq) */}
+        <SwasamFaqAccordion />
+      </main>
+
+      {/* 10. FOOTER + ONBOARDING BANNER (#enroll) */}
+      <footer
+        id="enroll"
+        className="border-t border-slate-800/80 bg-[#03050a] pb-12 pt-16 md:pt-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Top Gradient CTA + Form Banner */}
+          <div className="rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-cyan-950/80 via-slate-900 to-indigo-950/80 p-6 shadow-2xl sm:p-10">
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/80 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300">
+                  Launch Your Sanga Circle
+                </span>
+                <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">
+                  Bring <span className="gradient-text-neon">SWASAM</span> to
+                  Your Sanga &amp; Bank Branch
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Upgrade your weekly or monthly thrift meetings with automated
+                  passbooks, bank-linkage scorecards, and transparent member
+                  dividendsâ€”supported by our dedicated regional onboarding desk.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs text-slate-300">
+                  <span className="rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2">
+                    Helpline: 1800-419-7927
+                  </span>
+                  <span className="rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2 text-cyan-400">
+                    desk@swasam.coop
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <SwasamInquiryForm />
+              </div>
+            </div>
+          </div>
+
+          {/* 5-Column Footer Grid */}
+          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
+            <div className="lg:col-span-2">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-[22%] bg-white p-1">
+                  <SwasamCrest className="h-full w-full" />
+                </div>
+                <div>
+                  <span className="block text-lg font-extrabold text-white">
+                    SWASAM
+                  </span>
+                  <span className="block text-[9px] font-bold uppercase tracking-[0.12em] text-orange-400">
+                    Sanga &amp; Bank Ledger System
+                  </span>
+                </div>
+              </div>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+                Digital Sanga management and cooperative bank-linkage software
+                built for Self-Help Groups, thrift circles, and rural credit
+                institutions.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                Platform Modules
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+                <li>
+                  <a href="#features" className="transition hover:text-cyan-400">
+                    Sanga Member Registry
+                  </a>
+                </li>
+                <li>
+                  <a href="#reports" className="transition hover:text-cyan-400">
+                    Cash &amp; Bank Reports
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#operational-flows"
+                    className="transition hover:text-cyan-400"
+                  >
+                    Thrift &amp; Loan Flows
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#calculators"
+                    className="transition hover:text-cyan-400"
+                  >
+                    Yield Simulator
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                Trust &amp; Governance
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+                <li>
+                  <a
+                    href="#data-safety"
+                    className="transition hover:text-cyan-400"
+                  >
+                    3-Bearer Audit Lock
+                  </a>
+                </li>
+                <li>
+                  <a href="#showcase" className="transition hover:text-cyan-400">
+                    Digital Passbook
+                  </a>
+                </li>
+                <li>
+                  <a href="#reviews" className="transition hover:text-cyan-400">
+                    Leader Testimonials
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="transition hover:text-cyan-400">
+                    Operations FAQ
+                  </a>
+                </li>
+                <li>
+                  <Link href="/admin" className="text-cyan-400 transition hover:text-cyan-300">
+                    Admin Console
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+                Support Desk
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+                <li>Mon â€“ Sat Â· 9:30 AM â€“ 6:00 PM</li>
+                <li className="font-mono text-xs text-cyan-400">
+                  1800-419-7927
+                </li>
+                <li className="font-mono text-xs text-slate-300">
+                  desk@swasam.coop
+                </li>
+                <li className="text-xs text-slate-500">
+                  Cooperative &amp; Sanga Support Hub
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-900 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+            <p>
+              Â© {new Date().getFullYear()} SWASAM Sanga &amp; Cooperative Bank
+              Ledger Platform. All rights reserved.
+            </p>
+            <p className="font-mono text-[11px]">
+              Sample yields &amp; passbook figures shown for demonstration
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+===== app\components\SwasamServicesSection.tsx =====
+
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  appCarouselScreens,
+  faqs,
+  operationalFlowSteps,
+  reviews,
+  showcaseTabs,
+} from "../data";
+import {
+  IconArrowRight,
+  IconCheck,
+  IconChevronDown,
+  IconStar,
+  SwasamCrest,
+} from "./SwasamIcons";
+
+export function SwasamOperationalFlows() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = operationalFlowSteps[activeIndex];
+
+  return (
+    <section
+      id="operational-flows"
+      className="border-b border-slate-800/80 bg-[#080d1a] py-20 md:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-400">
+            End-to-End Sanga &amp; Bank Workflow
+          </span>
+          <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Step-by-Step{" "}
+            <span className="gradient-text-neon">Sanga Operations</span>
+          </h2>
+          <p className="mt-4 text-base text-slate-400 sm:text-lg">
+            Follow how SWASAM takes a community circle from initial onboarding
+            to automated bank reconciliation and annual profit sharing.
+          </p>
+        </div>
+
+        {/* Scrollable Step Pill Selector */}
+        <div className="mt-10 flex items-center justify-start gap-2.5 overflow-x-auto pb-2 sm:justify-center">
+          {operationalFlowSteps.map((step, index) => {
+            const active = index === activeIndex;
+            return (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+                  active
+                    ? "bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20"
+                    : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-cyan-500/40 hover:text-white"
+                }`}
+              >
+                <span className="mr-1.5 font-mono opacity-80">
+                  {step.stepNumber}.
+                </span>
+                {step.shortTitle}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Step Split Card */}
+        <div className="glass-panel-dark mx-auto mt-8 max-w-5xl rounded-3xl p-5 sm:p-8 lg:p-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">
+                Step {current.stepNumber} Â· {current.subtitle}
+              </span>
+              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                {current.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                {current.description}
+              </p>
+
+              <ul className="mt-6 space-y-3">
+                {current.bullets.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex items-start gap-3 text-sm text-slate-200"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                      <IconCheck className="h-3.5 w-3.5" />
+                    </span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIndex((prev) =>
+                      prev === 0 ? operationalFlowSteps.length - 1 : prev - 1
+                    )
+                  }
+                  className="rounded-xl border border-slate-700/80 bg-slate-900/90 px-4 py-2 text-xs font-bold text-slate-200 transition hover:border-cyan-500/50 hover:text-white"
+                >
+                  â† Previous
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveIndex((prev) =>
+                      prev === operationalFlowSteps.length - 1 ? 0 : prev + 1
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-4 py-2 text-xs font-bold text-white transition hover:opacity-95"
+                >
+                  <span>Next Step</span>
+                  <IconArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Right Dark Ledger Preview Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-cyan-500/30 bg-slate-950 p-6 glow-cyan-lg">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-emerald-400">
+                    {current.ledgerBadge}
+                  </span>
+                  <span className="font-mono text-xs text-slate-500">
+                    SWASAM CORE
+                  </span>
+                </div>
+
+                <h4 className="mt-4 text-sm font-bold text-white">
+                  {current.ledgerTitle}
+                </h4>
+
+                <div className="mt-4 space-y-3">
+                  {current.ledgerRows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-[#0b1120] px-4 py-3"
+                    >
+                      <span className="text-xs text-slate-400">
+                        {row.label}
+                      </span>
+                      <span
+                        className={`font-mono text-xs font-bold ${
+                          row.tone === "emerald"
+                            ? "text-emerald-400"
+                            : row.tone === "amber"
+                              ? "text-amber-400"
+                              : "text-cyan-400"
+                        }`}
+                      >
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SwasamServicesSection() {
+  const [activeTabId, setActiveTabId] = useState(showcaseTabs[0].id);
+  const current =
+    showcaseTabs.find((tab) => tab.id === activeTabId) ?? showcaseTabs[0];
+
+  return (
+    <section
+      id="showcase"
+      className="border-y border-slate-800/80 bg-[#080d1a] py-20 md:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-950/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-purple-300">
+            Mobile &amp; Web Experience
+          </span>
+          <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+            SWASAM System{" "}
+            <span className="gradient-text-neon">Screens &amp; Dashboards</span>
+          </h2>
+          <p className="mt-4 text-base text-slate-400 sm:text-lg">
+            Switch between modules to preview how treasurers, Sanga leaders, and
+            cooperative bank coordinators inspect real-time balances.
+          </p>
+        </div>
+
+        {/* Centered 3-Tab Switcher */}
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          {showcaseTabs.map((tab) => {
+            const active = tab.id === activeTabId;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTabId(tab.id)}
+                className={`rounded-2xl px-5 py-2.5 text-xs font-bold transition sm:text-sm ${
+                  active
+                    ? "bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-500/25"
+                    : "border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 12-Col Showcase Split */}
+        <div className="glass-panel-dark mx-auto mt-10 max-w-5xl rounded-3xl p-6 sm:p-10">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">
+                {current.label}
+              </span>
+              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                {current.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                {current.subtitle}
+              </p>
+
+              <ul className="mt-6 space-y-3">
+                {current.bullets.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex items-start gap-3 text-sm text-slate-200"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500/20 text-cyan-400">
+                      <IconCheck className="h-3.5 w-3.5" />
+                    </span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Phone Mockup Preview */}
+            <div className="flex justify-center lg:col-span-6">
+              <div className="w-[270px] rounded-[40px] border border-slate-700/70 bg-gradient-to-b from-slate-700 via-slate-900 to-slate-950 p-3 shadow-2xl glow-purple-lg sm:w-[300px]">
+                <div className="rounded-[32px] bg-[#050814] p-4">
+                  <div className="mx-auto mb-4 h-4 w-24 rounded-full bg-slate-900" />
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div className="flex items-center gap-2">
+                      <SwasamCrest className="h-7 w-7" />
+                      <span className="text-xs font-bold text-white">
+                        {current.screenTitle}
+                      </span>
+                    </div>
+                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[9px] font-bold text-emerald-400">
+                      {current.screenBadge}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-cyan-950/70 via-[#0b1120] to-purple-950/60 p-4">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      {current.primaryMetricLabel}
+                    </p>
+                    <p className="mt-1 font-mono text-2xl font-black text-white">
+                      {current.primaryMetricValue}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 space-y-2.5">
+                    {current.rows.map((row) => (
+                      <div
+                        key={row.title}
+                        className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/70 px-3 py-2.5"
+                      >
+                        <div className="min-w-0 pr-2">
+                          <p className="truncate text-xs font-bold text-white">
+                            {row.title}
+                          </p>
+                          <p className="truncate font-mono text-[10px] text-slate-400">
+                            {row.meta}
+                          </p>
+                        </div>
+                        <span
+                          className={`shrink-0 font-mono text-xs font-bold ${
+                            row.positive ? "text-emerald-400" : "text-cyan-400"
+                          }`}
+                        >
+                          {row.amount}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile-Responsive Horizontal App Screens Carousel */}
+        <SwasamScreensCarousel />
+      </div>
+    </section>
+  );
+}
+
+const screenAccentStyles = {
+  cyan: "border-cyan-500/35 from-cyan-950/70 via-[#0b1120] to-slate-950",
+  emerald: "border-emerald-500/35 from-emerald-950/70 via-[#0b1120] to-slate-950",
+  indigo: "border-indigo-500/35 from-indigo-950/70 via-[#0b1120] to-slate-950",
+  purple: "border-purple-500/35 from-purple-950/70 via-[#0b1120] to-slate-950",
+  amber: "border-amber-500/35 from-amber-950/70 via-[#0b1120] to-slate-950",
+};
+
+export function SwasamScreensCarousel() {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => {
+        const next = (prev + 1) % appCarouselScreens.length;
+        const track = trackRef.current;
+        if (track) {
+          const child = track.children[next] as HTMLElement | undefined;
+          if (child) {
+            track.scrollTo({ left: child.offsetLeft - 16, behavior: "smooth" });
+          }
+        }
+        return next;
+      });
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  function scrollToSlide(index: number) {
+    const wrapped =
+      (index + appCarouselScreens.length) % appCarouselScreens.length;
+    setActiveSlide(wrapped);
+    const track = trackRef.current;
+    if (track) {
+      const child = track.children[wrapped] as HTMLElement | undefined;
+      if (child) {
+        track.scrollTo({ left: child.offsetLeft - 16, behavior: "smooth" });
+      }
+    }
+  }
+
+  return (
+    <div className="mx-auto mt-14 max-w-6xl">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-cyan-400">
+            Mobile Screen Strip
+          </p>
+          <h3 className="text-lg font-extrabold text-white sm:text-xl">
+            Swipe Through SWASAMâ€™s Mobile Workflows
+          </h3>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToSlide(activeSlide - 1)}
+            aria-label="Previous screen"
+            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-cyan-500/40 hover:text-white"
+          >
+            â†
+          </button>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 font-mono text-[11px] font-bold text-cyan-400 transition hover:border-cyan-500/40"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSlide(activeSlide + 1)}
+            aria-label="Next screen"
+            className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-cyan-500/40 hover:text-white"
+          >
+            â†’
+          </button>
+        </div>
+      </div>
+
+      {/* Touch-Swipe Snap Track */}
+      <div
+        ref={trackRef}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {appCarouselScreens.map((screen, idx) => (
+          <div
+            key={screen.id}
+            onClick={() => scrollToSlide(idx)}
+            className={`w-[82%] shrink-0 snap-center cursor-pointer rounded-3xl border bg-gradient-to-b p-5 transition sm:w-[46%] lg:w-[31%] ${
+              screenAccentStyles[screen.accent]
+            } ${
+              activeSlide === idx
+                ? "ring-1 ring-cyan-400/50"
+                : "opacity-90 hover:opacity-100"
+            }`}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <span className="font-mono text-[10px] font-bold tracking-wider text-cyan-300">
+                {screen.tag}
+              </span>
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[9px] font-bold text-emerald-400">
+                {screen.badge}
+              </span>
+            </div>
+
+            <h4 className="mt-3 text-base font-extrabold text-white">
+              {screen.title}
+            </h4>
+
+            <div className="mt-3 rounded-2xl border border-white/10 bg-slate-950/75 p-3.5">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                {screen.metricLabel}
+              </p>
+              <p className="mt-1 font-mono text-xl font-black text-white">
+                {screen.metricValue}
+              </p>
+            </div>
+
+            <div className="mt-3 space-y-2">
+              {screen.items.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/60 px-3 py-2 text-xs"
+                >
+                  <span className="text-slate-400">{item.label}</span>
+                  <span className="font-mono font-bold text-slate-100">
+                    {item.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Mobile Screen Dot Indicators */}
+      <div className="mt-3 flex items-center justify-center gap-2">
+        {appCarouselScreens.map((screen, idx) => (
+          <button
+            key={screen.id}
+            type="button"
+            aria-label={`View ${screen.title}`}
+            onClick={() => scrollToSlide(idx)}
+            className={`h-2 rounded-full transition-all ${
+              idx === activeSlide ? "w-6 bg-cyan-400" : "w-2 bg-slate-700"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function SwasamReviewsCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  function prev() {
+    setActiveIndex((i) => (i === 0 ? reviews.length - 1 : i - 1));
+  }
+
+  function next() {
+    setActiveIndex((i) => (i === reviews.length - 1 ? 0 : i + 1));
+  }
+
+  function handleTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = touchStartX.current - endX;
+    if (delta > 40) next();
+    if (delta < -40) prev();
+    touchStartX.current = null;
+  }
+
+  return (
+    <section
+      id="reviews"
+      className="border-y border-slate-800/80 bg-[#080d1a] py-20 md:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-400">
+            Community Trust
+          </span>
+          <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Loved by <span className="gradient-text-neon">Sanga Leaders</span>{" "}
+            Across Communities
+          </h2>
+        </div>
+
+        {/* Summary Rating Bar */}
+        <div className="glass-panel-dark mx-auto mt-10 grid max-w-4xl grid-cols-2 items-center gap-6 rounded-3xl p-6 sm:grid-cols-4 sm:p-7">
+          <div className="flex items-center gap-3">
+            <span className="text-4xl font-black text-white">4.9</span>
+            <div>
+              <div className="flex items-center gap-0.5 text-amber-400">
+                <IconStar className="h-3.5 w-3.5" />
+                <IconStar className="h-3.5 w-3.5" />
+                <IconStar className="h-3.5 w-3.5" />
+                <IconStar className="h-3.5 w-3.5" />
+                <IconStar className="h-3.5 w-3.5" />
+              </div>
+              <p className="mt-0.5 text-xs text-slate-400">Leader Rating</p>
+            </div>
+          </div>
+          <div className="border-l border-slate-800 pl-5">
+            <p className="font-mono text-2xl font-black text-cyan-400">100%</p>
+            <p className="text-xs text-slate-400">Cash-Bank Accuracy</p>
+          </div>
+          <div className="border-l border-slate-800 pl-5">
+            <p className="font-mono text-2xl font-black text-emerald-400">1,480+</p>
+            <p className="text-xs text-slate-400">Active Sanga Circles</p>
+          </div>
+          <div className="border-l border-slate-800 pl-5">
+            <p className="font-mono text-2xl font-black text-indigo-400">24/7</p>
+            <p className="text-xs text-slate-400">Digital Passbook Access</p>
+          </div>
+        </div>
+
+        {/* Mobile-Responsive Touch Carousel (1 card mobile / 2 md / 3 lg) */}
+        <div
+          className="mt-10 overflow-hidden"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className="grid grid-cols-1 gap-6 md:hidden">
+            {(() => {
+              const review = reviews[activeIndex % reviews.length];
+              return (
+                <blockquote
+                  key={review.name}
+                  className="glass-panel-dark flex flex-col justify-between rounded-3xl border-cyan-500/25 p-6 transition"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-0.5 text-amber-400">
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                      </div>
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-400">
+                        {review.badge}
+                      </span>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                      â€œ{review.quote}â€
+                    </p>
+                  </div>
+                  <footer className="mt-5 border-t border-slate-800/80 pt-4">
+                    <p className="text-sm font-bold text-white">{review.name}</p>
+                    <p className="text-xs text-slate-400">{review.role}</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-cyan-400">
+                      {review.location}
+                    </p>
+                  </footer>
+                </blockquote>
+              );
+            })()}
+          </div>
+
+          <div className="hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((offset) => {
+              const review = reviews[(activeIndex + offset) % reviews.length];
+              return (
+                <blockquote
+                  key={`${review.name}-${offset}`}
+                  className={`glass-panel-dark flex flex-col justify-between rounded-3xl p-6 transition hover:border-cyan-500/40 ${
+                    offset === 2 ? "md:hidden lg:flex" : ""
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-0.5 text-amber-400">
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                        <IconStar className="h-3.5 w-3.5" />
+                      </div>
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-400">
+                        {review.badge}
+                      </span>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                      â€œ{review.quote}â€
+                    </p>
+                  </div>
+                  <footer className="mt-5 border-t border-slate-800/80 pt-4">
+                    <p className="text-sm font-bold text-white">{review.name}</p>
+                    <p className="text-xs text-slate-400">{review.role}</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-cyan-400">
+                      {review.location}
+                    </p>
+                  </footer>
+                </blockquote>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Carousel Controls */}
+        <div className="mt-8 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous review"
+            className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-bold text-slate-300 transition hover:border-cyan-500/40 hover:text-white"
+          >
+            â† Prev
+          </button>
+          <div className="flex items-center gap-2">
+            {reviews.map((r, i) => (
+              <button
+                key={r.name}
+                type="button"
+                aria-label={`Show review ${i + 1}`}
+                onClick={() => setActiveIndex(i)}
+                className={`h-2 rounded-full transition-all ${
+                  i === activeIndex ? "w-6 bg-cyan-400" : "w-2 bg-slate-700"
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next review"
+            className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-xs font-bold text-slate-300 transition hover:border-cyan-500/40 hover:text-white"
+          >
+            Next â†’
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SwasamFaqAccordion() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <section id="faq" className="bg-[#060814] py-20 md:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-950/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+            Frequently Asked Questions
+          </span>
+          <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Everything About{" "}
+            <span className="gradient-text-neon">SWASAM Operations</span>
+          </h2>
+        </div>
+
+        <div className="mt-10 space-y-4">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div
+                key={faq.question}
+                className={`glass-panel-dark rounded-2xl transition ${
+                  isOpen ? "border-cyan-500/40" : "hover:border-slate-700"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                >
+                  <span className="text-sm font-bold text-white sm:text-base">
+                    {faq.question}
+                  </span>
+                  <IconChevronDown
+                    className={`h-5 w-5 shrink-0 text-cyan-400 transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {isOpen && (
+                  <div className="border-t border-slate-800/80 px-6 pb-5 pt-4 text-sm leading-relaxed text-slate-300">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+===== app\components\SwasamNavbar.tsx =====
+
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import {
+  IconBank,
+  IconChart,
+  IconShield,
+  IconWallet,
+  SwasamCrest,
+} from "./SwasamIcons";
+
+const navLinks = [
+  { label: "Overview", href: "#overview", icon: null },
+  { label: "Features", href: "#features", icon: null },
+  { label: "Reports", href: "#reports", icon: IconChart },
+  { label: "Operations", href: "#operational-flows", icon: IconBank },
+  { label: "Calculator", href: "#calculators", icon: IconWallet },
+  { label: "Security", href: "#data-safety", icon: IconShield },
+];
+
+export function SwasamNavbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 24);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-slate-800/80 bg-[#060814]/85 py-2.5 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl"
+          : "bg-transparent py-4"
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 sm:px-6 lg:gap-5 lg:px-8">
+        {/* Brand Logo */}
+        <a href="#overview" className="flex shrink-0 items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[22%] bg-white p-1 shadow-md ring-1 ring-slate-200/20 sm:h-12 sm:w-12">
+            <SwasamCrest className="h-full w-full" />
+          </div>
+          <div className="leading-tight">
+            <span className="block text-sm font-extrabold tracking-tight text-white sm:text-[17px]">
+              SWASAM
+            </span>
+            <span className="block text-[7.5px] font-bold uppercase tracking-[0.08em] text-orange-400 sm:text-[8.5px]">
+              Sanga &amp; Bank Ledger System
+            </span>
+          </div>
+        </a>
+
+        {/* Desktop Nav Links */}
+        <nav
+          className="hidden flex-1 items-center justify-center gap-1 lg:flex xl:gap-4"
+          aria-label="Primary Navigation"
+        >
+          {navLinks.map((link) => {
+            const Icon = link.icon;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-bold text-slate-300 transition hover:bg-white/5 hover:text-cyan-400 xl:text-[13px]"
+              >
+                {Icon && <Icon className="hidden h-3.5 w-3.5 xl:block" />}
+                <span>{link.label}</span>
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Right Controls */}
+        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
+          <Link
+            href="/admin"
+            className="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 text-xs font-bold text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-400"
+          >
+            Admin
+          </Link>
+          <a
+            href="#enroll"
+            className="group rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/20"
+          >
+            <span className="block rounded-[10px] bg-[#060814] px-3 py-1.5 text-xs font-bold text-white transition group-hover:bg-transparent xl:px-4 xl:py-2 xl:text-sm">
+              Join SWASAM
+            </span>
+          </a>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <div className="ml-auto flex items-center gap-2 lg:hidden">
+          <Link
+            href="/admin"
+            className="rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-xs font-bold text-cyan-300"
+          >
+            Admin
+          </Link>
+          <a
+            href="#enroll"
+            className="rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 px-3 py-1.5 text-xs font-bold text-white"
+          >
+            Join
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            className="rounded-xl border border-slate-800 bg-slate-900/80 p-2 text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-400"
+          >
+            {mobileOpen ? (
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown */}
+      {mobileOpen && (
+        <div className="border-t border-slate-800/80 bg-[#060814]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+          <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-200 transition hover:bg-white/5 hover:text-cyan-400"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#faq"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-200 transition hover:bg-white/5 hover:text-cyan-400"
+            >
+              FAQ
+            </a>
+            <Link
+              href="/admin"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-3.5 py-2.5 text-sm font-bold text-cyan-300 transition hover:bg-white/5 hover:text-cyan-400"
+            >
+              Admin Console
+            </Link>
+            <a
+              href="#enroll"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 px-4 py-3 text-center text-sm font-bold text-white"
+            >
+              Request SWASAM Onboarding
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
+
+===== app\components\SwasamInquiryForm.tsx =====
+
+"use client";
+
+import { useState } from "react";
+import { IconArrowRight, IconCheck } from "./SwasamIcons";
+
+type OnboardingMode = "new-sanga" | "bank-linkage" | "federation";
+
+const modes: { id: OnboardingMode; label: string }[] = [
+  { id: "new-sanga", label: "Sanga Circle" },
+  { id: "bank-linkage", label: "Bank Linkage" },
+  { id: "federation", label: "NGO / Co-op" },
+];
+
+export function SwasamInquiryForm() {
+  const [mode, setMode] = useState<OnboardingMode>("new-sanga");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [sangaName, setSangaName] = useState("");
+  const [district, setDistrict] = useState("");
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const tail = phone.replace(/\D/g, "").slice(-4) || "4080";
+    const prefix =
+      mode === "new-sanga"
+        ? "SWS-CIR"
+        : mode === "bank-linkage"
+          ? "SWS-BNK"
+          : "SWS-FED";
+    const refToken = `${prefix}-${tail}`;
+    setSubmittedRef(refToken);
+
+    try {
+      const storageKey = "swasam_onboarding_requests";
+      const existingRaw = window.localStorage.getItem(storageKey);
+      const existing = existingRaw ? JSON.parse(existingRaw) : [];
+      const newEntry = {
+        ref: refToken,
+        mode:
+          modes.find((m) => m.id === mode)?.label ?? "Sanga Circle",
+        name,
+        phone,
+        sangaName: sangaName || "New Circle Inquiry",
+        district,
+        createdAt: "Just now",
+        status: "New",
+      };
+      window.localStorage.setItem(
+        storageKey,
+        JSON.stringify([newEntry, ...existing])
+      );
+    } catch {
+      // Ignore storage failures in restricted browsing modes
+    }
+  }
+
+  return (
+    <div className="glass-panel-dark rounded-3xl border-cyan-500/25 p-6 shadow-2xl sm:p-8">
+      {submittedRef ? (
+        <div className="py-6 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/40">
+            <IconCheck className="h-7 w-7" />
+          </div>
+          <p className="mt-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">
+            Onboarding Ticket Â· {submittedRef}
+          </p>
+          <h3 className="mt-2 text-2xl font-black text-white">
+            SWASAM Onboarding Scheduled
+          </h3>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-300">
+            Thank you, <span className="font-bold text-white">{name}</span>. Our
+            SWASAM Sanga &amp; Bank desk for{" "}
+            <span className="font-bold text-white">{district}</span> will reach
+            out on <span className="font-mono text-cyan-400">{phone}</span> with
+            your circle activation walkthrough.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmittedRef(null);
+              setName("");
+              setPhone("");
+              setSangaName("");
+              setDistrict("");
+            }}
+            className="mt-6 rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs font-bold text-slate-200 transition hover:border-cyan-500/50 hover:text-white"
+          >
+            Register Another Sanga
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">
+              Start with SWASAM
+            </span>
+            <h3 className="mt-1 text-2xl font-black text-white">
+              Activate Your Digital Sanga &amp; Bank Ledger
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {modes.map((item) => {
+              const active = mode === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setMode(item.id)}
+                  className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                    active
+                      ? "border-cyan-500/60 bg-gradient-to-r from-cyan-500/20 to-indigo-600/20 text-cyan-300"
+                      : "border-slate-800 bg-slate-950/70 text-slate-400 hover:border-slate-700 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="sw-name"
+                className="block text-[11px] font-bold uppercase tracking-wider text-slate-400"
+              >
+                Leader / Treasurer Name *
+              </label>
+              <input
+                id="sw-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g., Kalaivani S."
+                className="mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="sw-phone"
+                className="block text-[11px] font-bold uppercase tracking-wider text-slate-400"
+              >
+                Mobile Number *
+              </label>
+              <input
+                id="sw-phone"
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91 98XXX XXXXX"
+                className="mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="sw-sanga"
+                className="block text-[11px] font-bold uppercase tracking-wider text-slate-400"
+              >
+                Sanga / Society Name
+              </label>
+              <input
+                id="sw-sanga"
+                type="text"
+                value={sangaName}
+                onChange={(e) => setSangaName(e.target.value)}
+                placeholder="e.g., Thamarai SHG"
+                className="mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="sw-district"
+                className="block text-[11px] font-bold uppercase tracking-wider text-slate-400"
+              >
+                District / City *
+              </label>
+              <input
+                id="sw-district"
+                type="text"
+                required
+                value={district}
+                onChange={(e) => setDistrict(e.target.value)}
+                placeholder="e.g., Erode, Madurai"
+                className="mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 px-6 py-3.5 text-sm font-black text-white shadow-xl shadow-cyan-500/25 transition hover:opacity-95"
+          >
+            <span>Request SWASAM Demo &amp; Setup</span>
+            <IconArrowRight className="h-4 w-4" />
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
+
+===== app\globals.css =====
+
+@import "tailwindcss";
+
+:root {
+  --bg-main: #060814;
+  --bg-sec: #080d1a;
+  --bg-inner: #0b1120;
+  --bg-darkest: #03050a;
+  --primary: #06b6d4;
+  --accent: #6366f1;
+  --emerald: #10b981;
+}
+
+@theme inline {
+  --color-background: var(--bg-main);
+  --color-foreground: #f8fafc;
+  --font-sans: var(--font-swasam-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: #cbd5e1;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.gradient-text-neon {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 40%, #c084fc 70%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-cyan-lg {
+  box-shadow: 0 0 60px -10px rgba(6, 182, 212, 0.35);
+}
+
+.glow-purple-lg {
+  box-shadow: 0 0 60px -10px rgba(147, 51, 234, 0.35);
+}
+
+.glow-emerald-lg {
+  box-shadow: 0 0 60px -10px rgba(16, 185, 129, 0.35);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-1deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 5s ease-in-out infinite;
+}
+
+.shimmer-bg {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-delayed,
+  .animate-pulse-glow,
+  .shimmer-bg {
+    animation: none;
+  }
+}
