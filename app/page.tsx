@@ -1,3 +1,7 @@
+"use client";
+
+import Link from "next/link";
+
 import { SwasamCalculator } from "./components/SwasamCalculator";
 import {
   IconArrowRight,
@@ -748,6 +752,14 @@ export default function SwasamHomePage() {
             <p className="font-mono text-[11px]">
               Sample yields &amp; passbook figures shown for demonstration
             </p>
+
+          <Link
+             href="/privacy-policy"
+             className="text-xs text-slate-500 hover:text-cyan-400 transition-colors"
+            >
+            Privacy Policy
+          </Link>
+
           </div>
         </div>
       </footer>
