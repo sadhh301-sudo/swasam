@@ -3,19 +3,19 @@
 import { useState } from "react";
 import { IconArrowRight, IconCheck } from "./SwasamIcons";
 
-type OnboardingMode = "new-sanga" | "bank-linkage" | "federation";
+type OnboardingMode = "new-circle" | "bank-linkage" | "federation";
 
 const modes: { id: OnboardingMode; label: string }[] = [
-  { id: "new-sanga", label: "Sanga Circle" },
+  { id: "new-circle", label: "Thrift Circle" },
   { id: "bank-linkage", label: "Bank Linkage" },
   { id: "federation", label: "NGO / Co-op" },
 ];
 
 export function SwasamInquiryForm() {
-  const [mode, setMode] = useState<OnboardingMode>("new-sanga");
+  const [mode, setMode] = useState<OnboardingMode>("new-circle");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [sangaName, setSangaName] = useState("");
+  const [circleName, setCircleName] = useState("");
   const [district, setDistrict] = useState("");
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
@@ -23,36 +23,13 @@ export function SwasamInquiryForm() {
     e.preventDefault();
     const tail = phone.replace(/\D/g, "").slice(-4) || "4080";
     const prefix =
-      mode === "new-sanga"
+      mode === "new-circle"
         ? "SWS-CIR"
         : mode === "bank-linkage"
           ? "SWS-BNK"
           : "SWS-FED";
     const refToken = `${prefix}-${tail}`;
     setSubmittedRef(refToken);
-
-    try {
-      const storageKey = "swasam_onboarding_requests";
-      const existingRaw = window.localStorage.getItem(storageKey);
-      const existing = existingRaw ? JSON.parse(existingRaw) : [];
-      const newEntry = {
-        ref: refToken,
-        mode:
-          modes.find((m) => m.id === mode)?.label ?? "Sanga Circle",
-        name,
-        phone,
-        sangaName: sangaName || "New Circle Inquiry",
-        district,
-        createdAt: "Just now",
-        status: "New",
-      };
-      window.localStorage.setItem(
-        storageKey,
-        JSON.stringify([newEntry, ...existing])
-      );
-    } catch {
-      // Ignore storage failures in restricted browsing modes
-    }
   }
 
   return (
@@ -70,7 +47,7 @@ export function SwasamInquiryForm() {
           </h3>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-300">
             Thank you, <span className="font-bold text-white">{name}</span>. Our
-            SWASAM Sanga &amp; Bank desk for{" "}
+            SWASAM Cooperative &amp; Bank desk for{" "}
             <span className="font-bold text-white">{district}</span> will reach
             out on <span className="font-mono text-cyan-400">{phone}</span> with
             your circle activation walkthrough.
@@ -81,12 +58,12 @@ export function SwasamInquiryForm() {
               setSubmittedRef(null);
               setName("");
               setPhone("");
-              setSangaName("");
+              setCircleName("");
               setDistrict("");
             }}
             className="mt-6 rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-xs font-bold text-slate-200 transition hover:border-cyan-500/50 hover:text-white"
           >
-            Register Another Sanga
+            Register Another Group
           </button>
         </div>
       ) : (
@@ -96,7 +73,7 @@ export function SwasamInquiryForm() {
               Start with SWASAM
             </span>
             <h3 className="mt-1 text-2xl font-black text-white">
-              Activate Your Digital Sanga &amp; Bank Ledger
+              Activate Your Digital Group &amp; Bank Ledger
             </h3>
           </div>
 
@@ -161,16 +138,16 @@ export function SwasamInquiryForm() {
           <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
               <label
-                htmlFor="sw-sanga"
+                htmlFor="sw-circle"
                 className="block text-[11px] font-bold uppercase tracking-wider text-slate-400"
               >
-                Sanga / Society Name
+                Group / Society Name
               </label>
               <input
-                id="sw-sanga"
+                id="sw-circle"
                 type="text"
-                value={sangaName}
-                onChange={(e) => setSangaName(e.target.value)}
+                value={circleName}
+                onChange={(e) => setCircleName(e.target.value)}
                 placeholder="e.g., Thamarai SHG"
                 className="mt-1.5 w-full rounded-xl border border-slate-800 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
               />

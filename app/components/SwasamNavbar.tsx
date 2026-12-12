@@ -50,7 +50,7 @@ export function SwasamNavbar() {
               SWASAM
             </span>
             <span className="block truncate text-[7.5px] font-bold uppercase tracking-[0.08em] text-orange-400 sm:text-[8.5px]">
-              Sanga &amp; Bank Ledger System
+              Cooperative &amp; Bank Ledger System
             </span>
           </div>
         </a>

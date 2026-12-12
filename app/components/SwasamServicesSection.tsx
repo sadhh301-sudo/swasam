@@ -119,11 +119,11 @@ export function SwasamOperationalFlows() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-400">
-            End-to-End Sanga &amp; Bank Workflow
+            End-to-End Group &amp; Bank Workflow
           </span>
           <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
             Step-by-Step{" "}
-            <span className="gradient-text-neon">Sanga Operations</span>
+            <span className="gradient-text-neon">Group Operations</span>
           </h2>
           <p className="mt-4 text-base text-slate-400 sm:text-lg">
             Follow how SWASAM takes a community circle from initial onboarding
@@ -133,7 +133,7 @@ export function SwasamOperationalFlows() {
 
         {/* Phones & small tablets: swipe one step at a time */}
         <div className="mt-10 md:hidden">
-          <SwasamMobileCarousel label="Sanga operations steps">
+          <SwasamMobileCarousel label="Group operations steps">
             {operationalFlowSteps.map((step) => (
               <div
                 key={step.id}
@@ -320,7 +320,7 @@ export function SwasamServicesSection() {
             <span className="gradient-text-neon">Screens &amp; Dashboards</span>
           </h2>
           <p className="mt-4 text-base text-slate-400 sm:text-lg">
-            Switch between modules to preview how treasurers, Sanga leaders, and
+            Switch between modules to preview how treasurers, group leaders, and
             cooperative bank coordinators inspect real-time balances.
           </p>
         </div>
@@ -567,7 +567,7 @@ export function SwasamReviewsCarousel() {
             Community Trust
           </span>
           <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Loved by <span className="gradient-text-neon">Sanga Leaders</span>{" "}
+            Loved by <span className="gradient-text-neon">Group Leaders</span>{" "}
             Across Communities
           </h2>
         </div>
@@ -593,7 +593,7 @@ export function SwasamReviewsCarousel() {
           </div>
           <div className="border-l border-slate-800 pl-5">
             <p className="font-mono text-2xl font-black text-emerald-400">1,480+</p>
-            <p className="text-xs text-slate-400">Active Sanga Circles</p>
+            <p className="text-xs text-slate-400">Active Thrift Circles</p>
           </div>
           <div className="border-l border-slate-800 pl-5">
             <p className="font-mono text-2xl font-black text-indigo-400">24/7</p>

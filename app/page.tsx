@@ -120,7 +120,7 @@ export default function SwasamHomePage() {
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
                   </span>
                   <span className="text-xs font-bold tracking-wide text-slate-200">
-                    Verified Sanga &amp; Bank Platform
+                    Verified Cooperative &amp; Bank Platform
                   </span>
                   <span className="text-slate-600">|</span>
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-400">
@@ -131,7 +131,7 @@ export default function SwasamHomePage() {
 
                 {/* Gradient Heading */}
                 <h1 className="text-3xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
-                  Manage Your Sanga &amp; Bank Ledgers with{" "}
+                  Manage Your Group &amp; Bank Ledgers with{" "}
                   <span className="gradient-text-neon">SWASAM</span>
                 </h1>
 
@@ -139,7 +139,7 @@ export default function SwasamHomePage() {
                 <div className="mt-5 mb-7 max-w-2xl space-y-3.5">
                   <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
                     SWASAM replaces manual paper notebooks and cash-book errors
-                    for women’s Self-Help Groups (SHGs), community Sangas, and
+                    for women’s Self-Help Groups (SHGs), community collectives, and
                     cooperative credit circles with one transparent digital
                     system.
                   </p>
@@ -173,7 +173,7 @@ export default function SwasamHomePage() {
                     <span className="font-bold text-amber-400">
                       Transparency Notice:
                     </span>{" "}
-                    SWASAM is a digital Sanga ledger and cooperative bank-linkage
+                    SWASAM is a digital group ledger and cooperative bank-linkage
                     management platform designed to maintain verified member
                     records, meeting resolutions, and bank audit trails.
                   </div>
@@ -185,7 +185,7 @@ export default function SwasamHomePage() {
                     href="#enroll"
                     className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 px-8 py-4 text-sm font-black text-white shadow-xl shadow-cyan-500/25 transition hover:opacity-95"
                   >
-                    <span>Get SWASAM for Your Sanga</span>
+                    <span>Get SWASAM for Your Group</span>
                     <IconArrowRight className="h-4 w-4" />
                   </a>
                   <a
@@ -312,7 +312,7 @@ export default function SwasamHomePage() {
                         {/* Hero Balance Card Inside Phone */}
                         <div className="mt-4 rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-cyan-950/70 via-[#0b1120] to-indigo-950/70 p-4">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            Pooled Sanga &amp; Bank Corpus
+                            Pooled Group &amp; Bank Corpus
                           </p>
                           <p className="mt-1 font-mono text-2xl font-black text-white sm:text-[1.65rem]">
                             ₹4,84,500
@@ -406,7 +406,7 @@ export default function SwasamHomePage() {
                 </span>
               </h2>
               <p className="mt-4 text-base text-slate-400 sm:text-lg">
-                Everything a Sanga President, Secretary, Treasurer, or
+                Everything a Group President, Secretary, Treasurer, or
                 cooperative bank coordinator needs to keep every account
                 balanced.
               </p>
@@ -511,7 +511,7 @@ export default function SwasamHomePage() {
                     Need Custom Federation or Bank Reports?
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                    Connect your district Sanga federation or cooperative branch
+                    Connect your district SHG federation or cooperative branch
                     to export consolidated multi-circle audits.
                   </p>
                 </div>
@@ -606,11 +606,11 @@ export default function SwasamHomePage() {
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/80 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300">
-                  Launch Your Sanga Circle
+                  Launch Your Thrift Circle
                 </span>
                 <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">
                   Bring <span className="gradient-text-neon">SWASAM</span> to
-                  Your Sanga &amp; Bank Branch
+                  Your Group &amp; Bank Branch
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
                   Upgrade your weekly or monthly thrift meetings with automated
@@ -645,12 +645,12 @@ export default function SwasamHomePage() {
                     SWASAM
                   </span>
                   <span className="block text-[9px] font-bold uppercase tracking-[0.12em] text-orange-400">
-                    Sanga &amp; Bank Ledger System
+                    Cooperative &amp; Bank Ledger System
                   </span>
                 </div>
               </div>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-                Digital Sanga management and cooperative bank-linkage software
+                Digital group management and cooperative bank-linkage software
                 built for Self-Help Groups, thrift circles, and rural credit
                 institutions.
               </p>
@@ -663,7 +663,7 @@ export default function SwasamHomePage() {
               <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
                 <li>
                   <a href="#features" className="transition hover:text-cyan-400">
-                    Sanga Member Registry
+                    Group Member Registry
                   </a>
                 </li>
                 <li>
@@ -734,7 +734,7 @@ export default function SwasamHomePage() {
                   desk@swasam.coop
                 </li>
                 <li className="text-xs text-slate-500">
-                  Cooperative &amp; Sanga Support Hub
+                  Cooperative &amp; Community Support Hub
                 </li>
               </ul>
             </div>
@@ -742,7 +742,7 @@ export default function SwasamHomePage() {
 
           <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-900 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
             <p>
-              © {new Date().getFullYear()} SWASAM Sanga &amp; Cooperative Bank
+              © {new Date().getFullYear()} SWASAM Community &amp; Cooperative Bank
               Ledger Platform. All rights reserved.
             </p>
             <p className="font-mono text-[11px]">

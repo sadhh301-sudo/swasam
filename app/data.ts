@@ -55,7 +55,7 @@ export interface FaqItem {
 
 export const heroChecklist = [
   "Digital Member & KYC Registry",
-  "Automated Monthly Sanga Thrift",
+  "Automated Monthly Group Thrift",
   "Internal & Bank Loan Tracking",
   "100% Cash-Flow Bank Reconciliation",
   "Year-End Dividend & Profit Split",
@@ -67,7 +67,7 @@ export const featureCards: FeatureCardItem[] = [
     step: "Step 01",
     title: "Member Onboarding & Profiles",
     description:
-      "Register Sanga members with verified IDs, nominee details, passbook numbers, and designated President, Secretary, or Treasurer roles.",
+      "Register group members with verified IDs, nominee details, passbook numbers, and designated President, Secretary, or Treasurer roles.",
     accent: "cyan",
     iconKey: "users",
   },
@@ -83,7 +83,7 @@ export const featureCards: FeatureCardItem[] = [
     step: "Step 03",
     title: "Cooperative Bank Linkage",
     description:
-      "Sync Sanga cash-in-hand and cooperative bank account transfers side-by-side—eliminating reconciliation mismatches at audit time.",
+      "Sync group cash-in-hand and cooperative bank account transfers side-by-side—eliminating reconciliation mismatches at audit time.",
     accent: "indigo",
     iconKey: "bank",
   },
@@ -91,7 +91,7 @@ export const featureCards: FeatureCardItem[] = [
     step: "Step 04",
     title: "Internal & External Loan Ledgers",
     description:
-      "Track internal Sanga loans alongside linked bank credit lines with configurable reducing-balance interest rates and grace periods.",
+      "Track internal group loans alongside linked bank credit lines with configurable reducing-balance interest rates and grace periods.",
     accent: "purple",
     iconKey: "chart",
   },
@@ -99,7 +99,7 @@ export const featureCards: FeatureCardItem[] = [
     step: "Step 05",
     title: "Meeting Attendance & Minutes",
     description:
-      "Record meeting attendance, late fines, resolution approvals, and three-signatory consensus directly during each Sanga gathering.",
+      "Record meeting attendance, late fines, resolution approvals, and three-signatory consensus directly during each group gathering.",
     accent: "amber",
     iconKey: "calendar",
   },
@@ -116,7 +116,7 @@ export const featureCards: FeatureCardItem[] = [
 export const structuredReports: ReportCardItem[] = [
   {
     tag: "LIVE LEDGER",
-    title: "Sanga Cash Book & Bank Book",
+    title: "Group Cash Book & Bank Book",
     description:
       "Daily opening balance, cash collections, bank deposits, and closing reconciliation formatted for cooperative inspectors.",
     metric: "100% Balanced",
@@ -142,7 +142,7 @@ export const structuredReports: ReportCardItem[] = [
     tag: "ANNUAL AGM",
     title: "Year-End Profit & Dividend Split",
     description:
-      "Automatically computes net interest surplus, Sanga reserve allocation, and proportional payout for each member.",
+      "Automatically computes net interest surplus, group reserve allocation, and proportional payout for each member.",
     metric: "Zero Manual Math",
     accent: "purple",
   },
@@ -160,11 +160,11 @@ export const operationalFlowSteps: OperationalFlowStep[] = [
   {
     id: "circle-setup",
     stepNumber: "01",
-    shortTitle: "Sanga Setup",
-    title: "Create Your Sanga & Bank Profile",
+    shortTitle: "Circle Setup",
+    title: "Create Your Group & Bank Profile",
     subtitle: "Foundation & Role Governance",
     description:
-      "Initialize your Sanga circle with 10–25 members, configure monthly thrift rules, link your cooperative bank account, and assign office-bearers.",
+      "Initialize your thrift circle with 10–25 members, configure monthly thrift rules, link your cooperative bank account, and assign office-bearers.",
     bullets: [
       "Aadhaar/KYC reference and nominee capture for every member",
       "Configure fixed monthly thrift (e.g., ₹500 – ₹5,000) and meeting day",
@@ -206,9 +206,9 @@ export const operationalFlowSteps: OperationalFlowStep[] = [
     title: "Approve Member & Bank-Linked Loans",
     subtitle: "Peer Resolution & Reducing Balance",
     description:
-      "Sanction internal Sanga loans or bank-linked working capital with transparent reducing-balance EMIs and dual-bearer OTP sign-off.",
+      "Sanction internal group loans or bank-linked working capital with transparent reducing-balance EMIs and dual-bearer OTP sign-off.",
     bullets: [
-      "Supports 1%–2%/mo internal Sanga loans and bank credit rates",
+      "Supports 1%–2%/mo internal group loans and bank credit rates",
       "Automatic EMI schedule generated before disbursement",
       "Requires President + Treasurer confirmation for release",
     ],
@@ -227,7 +227,7 @@ export const operationalFlowSteps: OperationalFlowStep[] = [
     title: "100% Cash-Flow & Bank Reconciliation",
     subtitle: "Zero Discrepancy Verification",
     description:
-      "Match Sanga cash-in-hand, member EMI recoveries, and cooperative bank balance automatically before every monthly close.",
+      "Match group cash-in-hand, member EMI recoveries, and cooperative bank balance automatically before every monthly close.",
     bullets: [
       "Side-by-side Cash Book vs Bank Passbook verification",
       "Flags unrecorded bank charges or pending deposits instantly",
@@ -268,7 +268,7 @@ export const showcaseTabs: ShowcaseTabItem[] = [
   {
     id: "dashboard",
     label: "Group Dashboard",
-    title: "Complete Sanga & Bank Pulse in One View",
+    title: "Complete Group & Bank Pulse in One View",
     subtitle:
       "Track pooled group savings, cooperative bank balance, active loans, and upcoming meeting schedules without flipping through paper registers.",
     bullets: [
@@ -291,7 +291,7 @@ export const showcaseTabs: ShowcaseTabItem[] = [
     label: "Savings & Loan Ledger",
     title: "Every Rupee Accounted Down to Member Level",
     subtitle:
-      "Maintain crystal-clear sub-ledgers for each Sanga member—combining thrift contributions, internal credit, and bank-linked EMIs.",
+      "Maintain crystal-clear sub-ledgers for each group member—combining thrift contributions, internal credit, and bank-linked EMIs.",
     bullets: [
       "Automated reducing-balance interest & principal split",
       "Dual-signatory approval stamp on every disbursal",
@@ -312,7 +312,7 @@ export const showcaseTabs: ShowcaseTabItem[] = [
     label: "Profit & Bank Reports",
     title: "Audit-Grade Cooperative Reports on Demand",
     subtitle:
-      "Prepare your Sanga for NABARD bank linkage or annual cooperative audit in seconds with zero manual spreadsheet formulas.",
+      "Prepare your group for NABARD bank linkage or annual cooperative audit in seconds with zero manual spreadsheet formulas.",
     bullets: [
       "Cash Book, Bank Book, and Trial Balance auto-generated",
       "6-month discipline grading scorecard for 4x bank loans",
@@ -335,7 +335,7 @@ export const safetyPillars = [
     code: "MULTI-SIG OTP",
     title: "Three-Bearer Authorization",
     description:
-      "Critical ledger actions, loan approvals, and bank deposit updates require co-verification from elected Sanga office-bearers.",
+      "Critical ledger actions, loan approvals, and bank deposit updates require co-verification from elected group office-bearers.",
   },
   {
     code: "AUDIT TRAIL",
@@ -347,22 +347,22 @@ export const safetyPillars = [
     code: "REDUCING BALANCE",
     title: "Fair Interest Computation",
     description:
-      "Protects Sanga members from hidden compounding with clear principal-first amortization schedules on every loan.",
+      "Protects group members from hidden compounding with clear principal-first amortization schedules on every loan.",
   },
   {
     code: "BANK SYNC",
     title: "Cooperative Bank Reconciliation",
     description:
-      "Mirrors Sanga meeting inflows directly against cooperative bank statements to eliminate cash-handling blind spots.",
+      "Mirrors group meeting inflows directly against cooperative bank statements to eliminate cash-handling blind spots.",
   },
 ];
 
 export const reviews: ReviewItem[] = [
   {
     quote:
-      "Our 18-member Sanga used to spend every Sunday night cross-checking paper notebooks. With SWASAM, every thrift deposit and bank transfer matches down to the single rupee.",
+      "Our 18-member thrift group used to spend every Sunday night cross-checking paper notebooks. With SWASAM, every thrift deposit and bank transfer matches down to the single rupee.",
     name: "Kalaivani Sundaram",
-    role: "Treasurer, Thamarai Mahila Sanga",
+    role: "Treasurer, Thamarai Mahila Mandal",
     location: "Erode, Tamil Nadu",
     badge: "3 Years Digital",
   },
@@ -370,7 +370,7 @@ export const reviews: ReviewItem[] = [
     quote:
       "Having clean SWASAM audit reports helped our cooperative circle secure a ₹14 lakh bank linkage loan within two weeks—cutting our members' interest cost nearly in half.",
     name: "Raghavan Muthu",
-    role: "Secretary, Cauvery Agro Sanga",
+    role: "Secretary, Cauvery Agro Collective",
     location: "Thanjavur",
     badge: "Grade A+ Circle",
   },
@@ -384,32 +384,32 @@ export const reviews: ReviewItem[] = [
   },
   {
     quote:
-      "As a cooperative field coordinator, I can review cash books and EMI recoveries across 15 Sangas from one screen before visiting the branch.",
+      "As a cooperative field coordinator, I can review cash books and EMI recoveries across 15 circles from one screen before visiting the branch.",
     name: "Senthil Kumar",
     role: "Cooperative Bank Coordinator",
     location: "Madurai",
-    badge: "15 Sangas Linked",
+    badge: "15 Circles Linked",
   },
 ];
 
 export const faqs: FaqItem[] = [
   {
-    question: "What is SWASAM and how does it connect Sangas with banks?",
+    question: "What is SWASAM and how does it connect community groups with banks?",
     answer:
-      "SWASAM is a digital Sanga and cooperative banking ledger platform. It digitizes weekly/monthly Sanga thrift collections, meeting minutes, internal lending, and cooperative bank-linkage reconciliation so circles operate with bank-grade accuracy.",
+      "SWASAM is a digital group and cooperative banking ledger platform. It digitizes weekly/monthly thrift collections, meeting minutes, internal lending, and cooperative bank-linkage reconciliation so circles operate with bank-grade accuracy.",
   },
   {
-    question: "Can SWASAM handle both internal Sanga loans and external bank loans?",
+    question: "Can SWASAM handle both internal group loans and external bank loans?",
     answer:
-      "Yes. You can configure custom internal Sanga interest rates (such as 1%–2% per month) separately from external cooperative bank linkage loans, with automated reducing-balance EMI schedules for both.",
+      "Yes. You can configure custom internal group interest rates (such as 1%–2% per month) separately from external cooperative bank linkage loans, with automated reducing-balance EMI schedules for both.",
   },
   {
     question: "How does SWASAM prevent cash mismatches or unauthorized edits?",
     answer:
-      "Every transaction carries a timestamped audit entry, and sensitive actions like loan sanctions or bank withdrawals require multi-bearer verification from your Sanga’s President, Secretary, and Treasurer.",
+      "Every transaction carries a timestamped audit entry, and sensitive actions like loan sanctions or bank withdrawals require multi-bearer verification from your group’s President, Secretary, and Treasurer.",
   },
   {
-    question: "Can our Sanga use SWASAM to qualify for NABARD or cooperative bank linkage?",
+    question: "Can our group use SWASAM to qualify for NABARD or cooperative bank linkage?",
     answer:
       "Yes. SWASAM automatically compiles attendance, savings consistency, repayment rates, and cash-book reconciliation into a bank-ready grading report that cooperative banks review for 4x–6x credit linkage.",
   },
@@ -440,7 +440,7 @@ export const appCarouselScreens: CarouselScreenItem[] = [
   {
     id: "group-pulse",
     tag: "01 · DASHBOARD",
-    title: "Sanga & Bank Pulse",
+    title: "Group & Bank Pulse",
     metricLabel: "Pooled Group Corpus",
     metricValue: "₹4,84,500",
     badge: "LIVE SYNC",

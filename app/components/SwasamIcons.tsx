@@ -17,7 +17,7 @@ export function SwasamCrest({ className = "h-8 w-8" }: { className?: string }) {
         </linearGradient>
       </defs>
       <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#swasamBrandGrad)" />
-      {/* Interlocking Sanga Circle + Bank Pillar Mark */}
+      {/* Interlocking Circle + Bank Pillar Mark */}
       <path
         d="M24 12.5C19.5 16.5 18 21.2 24 27C30 21.2 28.5 16.5 24 12.5Z"
         fill="#FFFFFF"

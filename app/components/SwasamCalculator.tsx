@@ -62,7 +62,7 @@ export function SwasamCalculator() {
             </span>
           </h2>
           <p className="mt-4 text-base text-slate-400 sm:text-lg">
-            Adjust your Sanga member count, monthly thrift, and internal or bank
+            Adjust your group member count, monthly thrift, and internal or bank
             interest rates to preview annual group reserves and per-member
             dividends.
           </p>
@@ -78,7 +78,7 @@ export function SwasamCalculator() {
                     htmlFor="sw-members"
                     className="text-xs font-bold uppercase tracking-wider text-slate-300"
                   >
-                    Total Sanga Members
+                    Total Group Members
                   </label>
                   <span className="font-mono text-base font-bold text-cyan-400">
                     {members} Members
@@ -229,7 +229,7 @@ export function SwasamCalculator() {
               </div>
 
               <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                <p className="text-xs text-slate-400">Annual Sanga Thrift Pooled</p>
+                <p className="text-xs text-slate-400">Annual Group Thrift Pooled</p>
                 <p className="mt-1 font-mono text-2xl font-black text-white">
                   {formatINR(yields.annualGroupThrift)}
                 </p>
@@ -267,7 +267,7 @@ export function SwasamCalculator() {
               href="#enroll"
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-cyan-500/20 transition hover:opacity-95"
             >
-              <span>Configure This Sanga on SWASAM</span>
+              <span>Configure This Group on SWASAM</span>
               <IconArrowRight className="h-4 w-4" />
             </a>
           </div>

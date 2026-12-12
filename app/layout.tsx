@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SWASAM | Digital Sanga & Cooperative Bank Ledger System",
+  title: "SWASAM | Digital Thrift & Cooperative Bank Ledger System",
   description:
-    "SWASAM unites community Sanga thrift circles with transparent cooperative banking—digital member ledgers, loan EMI tracking, bank-linkage audits, and automated profit distribution.",
+    "SWASAM unites community thrift circles with transparent cooperative banking—digital member ledgers, loan EMI tracking, bank-linkage audits, and automated profit distribution.",
 };
 
 export default function RootLayout({
